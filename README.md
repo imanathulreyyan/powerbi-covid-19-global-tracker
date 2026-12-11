@@ -1,10 +1,21 @@
 # 🦠 COVID-19 Global Tracker: Power BI Project
 
+![Power BI](https://img.shields.io/badge/Power%20BI-Global%20Tracker-F2C811?logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Measures%20%26%20Calendar%20Table-1F4E79)
+![Model](https://img.shields.io/badge/Model-Star%20Schema-7048E8)
+![Dataset](https://img.shields.io/badge/Data-Our%20World%20in%20Data-1E9E8F)
+
 How did the pandemic spread across countries? A Power BI dashboard on 775.7 million reported cases and 7.06 million deaths across 231 countries (Jan 2020 to Aug 2024), built on a star schema with Power Query and DAX.
 
 **Headline:** 2022 holds **54.7% of all reported cases**, January 2022 was the peak month at 94.7 million, and the fatality rate fell from **1.77% of cases in 2021 to 0.29% in 2022**.
 
 ![COVID-19 Global Tracker dashboard](Dashboard.png)
+
+**Why this project stands out**
+
+- ⭐ Cleans and models **395,311 country-day records** into a star schema
+- ⭐ Writes **advanced DAX**: a calendar table, `TOPN`/`MAXX` peak-month logic and `SUMX` over `VALUES`
+- ⭐ Finds that **2022 holds 54.7% of reported cases** while the fatality rate fell from 1.77% to 0.29% of cases
 
 ## 📌 Project Overview
 
@@ -30,6 +41,27 @@ I cleaned the data in Power Query, built a star schema, wrote the DAX measures, 
 - **Power Query** (cleaning and filtering)
 - **DAX** (measures and the calendar table)
 - **Data modelling** (star schema with one-to-many relationships)
+
+## 🧰 Tools and Workflow
+
+| Stage | What I did |
+|---|---|
+| 1️⃣ Load and filter | Power Query: removed 34,124 aggregate rows (`OWID_`), set data types, merged the country table |
+| 2️⃣ Model | Star schema: `fact_Covid`, `dim_Country`, `dim_Calendar` (DAX) |
+| 3️⃣ Measure | 6 DAX measures plus a calendar table |
+| 4️⃣ Visualise | One-page dark-theme dashboard: map, timeline, rankings, Year and Continent slicers |
+| 5️⃣ Validate | Case and death totals reconciled to the filtered CSV (775,660,778 cases, 7,057,776 deaths) |
+
+## 💼 Skills Demonstrated
+
+| Skill | Where it was used |
+|---|---|
+| Power Query | Filtering rows, data types, merging a country table |
+| Data modelling | Star schema with one-to-many relationships |
+| Advanced DAX | `CALENDAR`, `ADDCOLUMNS`, `CALCULATE`, `DISTINCTCOUNT`, `SUMX`, `VALUES`, `TOPN`, `MAXX`, `FORMAT` |
+| Visual design | Map, line and bar charts, KPI cards, custom number formats, dark theme |
+| Data validation | Documented checks on rows, countries and totals |
+| Responsible reporting | Limitations on testing, reporting gaps and vaccination coverage stated clearly |
 
 ## 💡 Key Insights
 
@@ -116,7 +148,7 @@ ADDCOLUMNS(
 ## ▶️ How to Open
 
 1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows).
-2. Open `COVID-19_Global_Tracker.pbix`.
+2. Open `COVID-19 Global Tracker.pbix`.
 3. Use the **Year** and **Continent** slicers to explore. Hold `Ctrl` to select more than one.
 4. To refresh from the CSV files, go to **Transform data** and point the two queries at `covid_daily_data.csv` and `covid_country_info.csv`.
 
@@ -126,16 +158,16 @@ ADDCOLUMNS(
 powerbi-covid-19-global-tracker/
 ├── README.md
 ├── Dashboard.png
-├── COVID-19_Global_Tracker.pbix
-├── COVID_Dashboard.pdf
+├── COVID-19 Global Tracker.pbix
+├── COVID-19 Global Tracker.pdf
 ├── covid_daily_data.csv
 └── covid_country_info.csv
 ```
 
 | File | What it is |
 |---|---|
-| `COVID-19_Global_Tracker.pbix` | The Power BI report |
-| `COVID_Dashboard.pdf` | The dashboard exported as PDF |
+| `COVID-19 Global Tracker.pbix` | The Power BI report |
+| `COVID-19 Global Tracker.pdf` | The dashboard exported as PDF |
 | `Dashboard.png` | Image of the dashboard shown at the top |
 | `covid_daily_data.csv` | Daily country data: cases, deaths, vaccinations, stringency index |
 | `covid_country_info.csv` | Country facts: continent, population, median age, GDP per capita and more |
@@ -149,3 +181,5 @@ Data: Hannah Ritchie, Edouard Mathieu, Lucas Rodés-Guirao, Cameron Appel, Charl
 **Imanathul Reyyan**, BSc Applied Data Analytics, University of Colombo
 
 🌐 [Portfolio](https://imanathulreyyan.github.io) | 💼 [LinkedIn](https://www.linkedin.com/in/imanathul-reyyan)
+
+*Project 11 of 19 in my data analytics portfolio (Excel → SQL → Power BI → combined projects).*
